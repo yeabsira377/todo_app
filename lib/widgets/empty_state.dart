@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key});
+  final VoidCallback onAdd;
+
+  const EmptyState({super.key, required this.onAdd});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,12 @@ class EmptyState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const Text('Tap Add Task to create your first task.'),
+          const Text('Add your first todo to get started.'),
+          const SizedBox(height: 16),
+          ElevatedButton(
+            onPressed: onAdd,
+            child: const Text('Add your first todo'),
+          ),
         ],
       ),
     );

@@ -7,11 +7,12 @@ class TodoNotifier extends Notifier<List<Todo>> {
     return [];
   }
 
-  void addTodo(String title, String description) {
+  void addTodo(String title, String description, {DateTime? dueDate}) {
     final todo = Todo(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
       title: title,
       description: description,
+      dueDate: dueDate,
     );
 
     state = [...state, todo];
@@ -26,12 +27,20 @@ class TodoNotifier extends Notifier<List<Todo>> {
     }).toList();
   }
 
-  void editTodo(String id, String title, String description) {
+  void editTodo(
+    String id,
+    String title,
+    String description, {
+    DateTime? dueDate,
+    bool clearDueDate = false,
+  }) {
     state = state.map((todo) {
       if (todo.id == id) {
         return todo.copyWith(
           title: title,
           description: description,
+          dueDate: dueDate,
+          clearDueDate: clearDueDate,
         );
       }
       return todo;

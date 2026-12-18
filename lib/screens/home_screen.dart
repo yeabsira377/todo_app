@@ -67,7 +67,9 @@ class HomeScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             Expanded(
               child: todos.isEmpty
-                  ? const EmptyState()
+                  ? EmptyState(
+                      onAdd: () => context.push('/todo/new'),
+                    )
                   : ListView.builder(
                       itemCount: todos.length,
                       itemBuilder: (context, index) {
@@ -79,7 +81,7 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push('/task'),
+        onPressed: () => context.push('/todo/new'),
         icon: const Icon(Icons.add),
         label: const Text('Add Task'),
       ),

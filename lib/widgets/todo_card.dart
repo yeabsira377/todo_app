@@ -14,6 +14,19 @@ class TodoCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final subtitleParts = <String>[];
+
+    if (todo.description.isNotEmpty) {
+      subtitleParts.add(todo.description);
+    }
+
+    if (todo.dueDate != null) {
+      final date = todo.dueDate!;
+      subtitleParts.add(
+        'Due: ${date.day}/${date.month}/${date.year}',
+      );
+    }
+
     return AnimatedSize(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
@@ -35,11 +48,12 @@ class TodoCard extends ConsumerWidget {
                   : TextDecoration.none,
             ),
           ),
-          subtitle: todo.description.isEmpty
+          subtitle: subtitleParts.isEmpty
               ? null
-              : Text(todo.description),
+              : Text(subtitleParts.join('\n')),
+          isThreeLine: subtitleParts.length > 1,
           onTap: () {
-            context.push('/task', extra: todo);
+            context.push('/todo/${todo.id}');
           },
           trailing: IconButton(
             icon: const Icon(Icons.delete_outline),
