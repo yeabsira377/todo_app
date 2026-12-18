@@ -1,3 +1,4 @@
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,20 +46,32 @@ class TodoCard extends ConsumerWidget {
             tooltip: 'Delete task',
             onPressed: () {
               final notifier = ref.read(todoProvider.notifier);
+              final messenger = ScaffoldMessenger.of(context);
 
+              messenger.hideCurrentSnackBar();
               notifier.deleteTodo(todo.id);
 
-              ScaffoldMessenger.of(context).showSnackBar(
+              late final Timer timer;
+
+              final controller = messenger.showSnackBar(
                 SnackBar(
                   content: const Text('Task deleted'),
-                  duration: const Duration(seconds: 4),
+                  behavior: SnackBarBehavior.floating,
                   action: SnackBarAction(
                     label: 'UNDO',
                     onPressed: () {
+                      timer.cancel();
                       notifier.undoDelete(todo);
                     },
                   ),
                 ),
+              );
+
+              timer = Timer(
+                const Duration(seconds: 3),
+                () {
+                  controller.close();
+                },
               );
             },
           ),

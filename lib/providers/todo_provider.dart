@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/todo.dart';
 
 class TodoNotifier extends Notifier<List<Todo>> {
@@ -43,6 +43,10 @@ class TodoNotifier extends Notifier<List<Todo>> {
   }
 
   void undoDelete(Todo todo) {
+    final alreadyExists = state.any((item) => item.id == todo.id);
+
+    if (alreadyExists) return;
+
     state = [...state, todo];
   }
 }
